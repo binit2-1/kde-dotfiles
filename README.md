@@ -93,17 +93,6 @@ It only works with the SDDM theme `silent`. The script backs up the theme's sett
 </details>
 
 <details>
-<summary><b>Performance (optional, needs sudo)</b></summary>
-
-```bash
-sudo bash files/system/performance.sh
-```
-
-Makes a 16 GB laptop feel lighter: zram as big as RAM with zstd compression, swap settings tuned for zram, systemd-oomd turned on (closes the worst app instead of freezing), MySQL, Ollama, ModemManager and the crash reporter no longer start at boot, journal capped at 200 MB. Old files go to `/root/performance-backup-<date>/`.
-
-</details>
-
-<details>
 <summary><b>Firefox</b></summary>
 
 Install the [Catppuccin Mocha Mauve theme](https://addons.mozilla.org/firefox/addon/catppuccin-mocha-mauve-git/) from Firefox Add-ons.
