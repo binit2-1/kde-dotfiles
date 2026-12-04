@@ -2,7 +2,7 @@ theme = catppuccin-mocha
 font-family = Iosevka
 shell-integration = zsh
 
-# No title bar on the terminal (move/resize with Meta+drag)
+# No title bar on the terminal (move: Alt+left-drag, resize: Alt+right-drag)
 window-decoration = none
 gtk-titlebar = false
 # Thin mauve border around the terminal

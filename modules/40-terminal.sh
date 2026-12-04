@@ -8,3 +8,8 @@ putdir "$REPO/files/aurorae/CatppuccinMocha" "$HOME/.local/share/aurorae/themes/
 run kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
 run kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__CatppuccinMocha
 have qdbus6 && run qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+# Move windows with Alt+left-drag, resize with Alt+right-drag (Ghostty has no title bar)
+run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAllKey Alt
+run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll1 Move
+run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll3 Resize
+run qdbus-qt6 org.kde.KWin /KWin reconfigure

@@ -16,7 +16,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **Launcher** | rofi in Catppuccin Mocha opens with **Alt+Space** and replaces KRunner. Press it again to close. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
 | **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). |
-| **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font, no title bar, thin 1px mauve border (`~/.config/ghostty/border.css`) (move or resize with Meta+drag). |
+| **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font, no title bar, thin 1px mauve border (`~/.config/ghostty/border.css`) (move with Alt+left-drag, resize with Alt+right-drag). |
 | **Window buttons** | Yellow, green and red dots on the right (other apps). |
 | **Corners** | Square popups, tooltips and launcher, with a thin mauve border. |
 | **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
