@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../lib/common.sh"
 put "$REPO/files/config/ghostty/config" "$HOME/.config/ghostty/config"
+put "$REPO/files/config/ghostty/border.css" "$HOME/.config/ghostty/border.css"
 [ -d "$REPO/files/config/ghostty/themes" ] && putdir "$REPO/files/config/ghostty/themes" "$HOME/.config/ghostty/themes"
 # Window title bar: yellow/green/red dots on the right
 putdir "$REPO/files/aurorae/CatppuccinMocha" "$HOME/.local/share/aurorae/themes/CatppuccinMocha"

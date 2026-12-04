@@ -1,0 +1,5 @@
+/* Thin Catppuccin Mocha mauve border around the Ghostty window (no title bar) */
+window, window.background {
+  border: 1px solid #cba6f7;
+  border-radius: 0;
+}

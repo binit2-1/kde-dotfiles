@@ -5,6 +5,8 @@ shell-integration = zsh
 # No title bar on the terminal (move/resize with Meta+drag)
 window-decoration = none
 gtk-titlebar = false
+# Thin mauve border around the terminal
+gtk-custom-css = border.css
 window-theme = ghostty
 
 # Mac-ish feel
