@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Alt+Space: rofi app launcher. Falls back to KRunner if rofi is not installed.
+if command -v rofi >/dev/null 2>&1; then
+  pkill -x rofi && exit 0            # pressing the key again closes it
+  exec rofi -show drun
+fi
+exec qdbus-qt6 org.kde.krunner /App org.kde.krunner.App.toggleDisplay 2>/dev/null || exec krunner

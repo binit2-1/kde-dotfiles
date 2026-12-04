@@ -1,0 +1,25 @@
+/* Catppuccin Mocha, mauve accent */
+* {
+  base: #1e1e2e; mantle: #181825; crust: #11111b;
+  surface0: #313244; surface1: #45475a; overlay0: #6c7086;
+  text: #cdd6f4; subtext0: #a6adc8; mauve: #cba6f7; red: #f38ba8; blue: #89b4fa;
+  background-color: transparent; text-color: @text; font: "Iosevka 13";
+}
+window {
+  width: 38%; location: center; anchor: center;
+  background-color: @base; border: 2px; border-color: @mauve; border-radius: 14px;
+  padding: 14px;
+}
+mainbox { spacing: 10px; children: [ inputbar, listview ]; }
+inputbar {
+  background-color: @surface0; border-radius: 10px; padding: 10px 14px; spacing: 10px;
+  children: [ prompt, entry ];
+}
+prompt { text-color: @mauve; }
+entry { placeholder: "Search apps…"; placeholder-color: @overlay0; text-color: @text; }
+listview { lines: 8; columns: 1; scrollbar: false; spacing: 4px; fixed-height: false; }
+element { padding: 8px 12px; border-radius: 10px; spacing: 12px; }
+element normal.normal, element alternate.normal { background-color: transparent; text-color: @text; }
+element selected.normal { background-color: @mauve; text-color: @crust; }
+element-icon { size: 28px; }
+element-text { vertical-align: 0.5; text-color: inherit; }

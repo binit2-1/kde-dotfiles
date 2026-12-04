@@ -12,6 +12,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
 | **Wallpaper** | `dark-waves.jpg`, a dark Mocha-toned image (in `assets/wallpapers/`). Add more files there and use `WALLPAPER=<path> ./install.sh --only wallpaper` to pick another. |
+| **Launcher** | rofi in Catppuccin Mocha opens with **Alt+Space** and replaces KRunner. Press it again to close. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
 | **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). |
 | **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font. |
@@ -39,13 +40,13 @@ Useful options:
 ./install.sh --no-restart         # do not restart the panels
 ```
 
-Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`, `wallpaper`.
+Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`, `wallpaper`, `rofi`.
 
 The `colors` module needs `git` and internet once, to build the mauve folder icons. Without it, you keep plain Papirus-Dark. The new cursor shows up after you log out and in.
 
 It is safe to run twice. Before it replaces any file, it copies the old one to `~/.kde-dotfiles-backup/<date-time>/`.
 
-Needs: Fedora with `sudo` (for `dnf`), Plasma 6, Ghostty. If you use another distro, install `papirus-icon-theme chafa ImageMagick fastfetch python3-pillow` yourself and run `./install.sh --skip packages`.
+Needs: Fedora with `sudo` (for `dnf`), Plasma 6, Ghostty. If you use another distro, install `papirus-icon-theme chafa ImageMagick fastfetch python3-pillow rofi` yourself and run `./install.sh --skip packages`.
 
 ## Uninstall
 
