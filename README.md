@@ -12,7 +12,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
-| **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). The dock uses YAMIS icons. |
+| **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). |
 | **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font. |
 | **Window buttons** | Yellow, green and red dots on the right. |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
