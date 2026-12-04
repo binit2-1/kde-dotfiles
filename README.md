@@ -8,6 +8,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 
 | Part | What it does |
 |---|---|
+| **Desktop clock** | Big clock and date in the middle of the desktop (Iosevka, 24-hour). |
 | **Panel** | One slim bottom panel, always visible: launcher, app icons, system tray, clock. The old top bar is gone. |
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
