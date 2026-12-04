@@ -7,7 +7,10 @@
     "height": 18,
     "padding": { "top": 1, "right": 3 }
   },
-  "display": { "separator": "  " },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;203;166;247", "title": "38;2;137;180;250", "separator": "38;2;108;112;134" }
+  },
   "modules": [
     "title",
     "separator",

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Builds ~/.local/share/icons/Papirus-Mocha-Mauve: Papirus-Dark with Catppuccin Mocha Mauve folders.
+# User-local, no sudo. Needs git + network (clones catppuccin/papirus-folders, ~90 MB, deleted afterwards).
+set -euo pipefail
+OUT="$HOME/.local/share/icons/Papirus-Mocha-Mauve"; FLAVOUR="${1:-cat-mocha-mauve}"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+git clone -q --depth 1 https://github.com/catppuccin/papirus-folders "$tmp/src"
+rm -rf "$OUT"; sizes=()
+for d in "$tmp"/src/src/*x*; do
+  s="$(basename "$d")"; sizes+=("$s"); mkdir -p "$OUT/$s/places"
+  for f in "$d"/places/folder-"$FLAVOUR"*.svg; do
+    n="$(basename "$f")"; cp "$f" "$OUT/$s/places/folder${n#folder-$FLAVOUR}"
+  done
+done
+dirs=$(printf '%s/places,' "${sizes[@]}"); dirs="${dirs%,}"
+{ printf '[Icon Theme]\nName=Papirus Mocha Mauve\nComment=Papirus-Dark with Catppuccin Mocha Mauve folders\nInherits=Papirus-Dark\nDirectories=%s\n' "$dirs"
+  for s in "${sizes[@]}"; do n="${s%%x*}"; printf '\n[%s/places]\nSize=%s\nContext=Places\nType=Fixed\n' "$s" "$n"; done; } > "$OUT/index.theme"
+gtk-update-icon-cache -q -f "$OUT" 2>/dev/null || true
+echo "Built $OUT"
