@@ -11,6 +11,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **Panel** | One slim bottom panel, always visible: launcher, app icons, system tray, clock. The old top bar is gone. |
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
+| **Wallpaper** | `dark-waves.jpg`, a dark Mocha-toned image (in `assets/wallpapers/`). Add more files there and use `WALLPAPER=<path> ./install.sh --only wallpaper` to pick another. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
 | **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). |
 | **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font. |
@@ -38,7 +39,7 @@ Useful options:
 ./install.sh --no-restart         # do not restart the panels
 ```
 
-Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`.
+Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`, `wallpaper`.
 
 The `colors` module needs `git` and internet once, to build the mauve folder icons. Without it, you keep plain Papirus-Dark. The new cursor shows up after you log out and in.
 
@@ -69,6 +70,7 @@ modules/                   one small script per feature
 lib/common.sh              backup and copy helpers
 files/                     the configs, scripts, icon themes, colour scheme, cursor
 assets/kde/                the fastfetch pictures
+assets/wallpapers/         wallpaper images
 docs/screenshots/          pictures used in this README
 ```
 
@@ -76,7 +78,7 @@ docs/screenshots/          pictures used in this README
 
 - The panel was made on a 2880x1620 screen at 1.4 scale. On another screen it may need small tweaks.
 - The panels are only written while plasmashell is stopped, so the installer restarts it. If something looks odd, log out and back in.
-- Not included: liquid-glass blur, and my 1.9 GB wallpaper folder.
+- Not included: liquid-glass blur, and my 1.9 GB wallpaper collection (only `dark-waves.jpg` is included).
 
 ## Troubleshooting
 
