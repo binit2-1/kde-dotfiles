@@ -14,3 +14,18 @@ icon=Papirus-Dark
 if [ -d "$HOME/.local/share/icons/Papirus-Mocha-Mauve" ] || { [ "$DRY" = 1 ] && false; } || run "$HOME/.local/bin/build-papirus-mauve"; then icon=Papirus-Mocha-Mauve; else warn "mauve folders skipped, keeping Papirus-Dark"; fi
 run /usr/libexec/plasma-changeicons "$icon" || true
 for g in gtk-3.0 gtk-4.0; do f="$HOME/.config/$g/settings.ini"; [ -f "$f" ] && run sed -i "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$icon/;s/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=catppuccin-mocha-mauve-cursors/" "$f"; done
+
+# Square popups/tooltips (Plasma style built from a script, falls back to Breeze)
+put "$REPO/files/bin/build-plasma-square" "$HOME/.local/bin/build-plasma-square" 755
+run python3 "$REPO/files/bin/build-plasma-square" "$HOME/.local/share/plasma/desktoptheme/catppuccin-square" >/dev/null
+run plasma-apply-desktoptheme catppuccin-square || warn "could not apply Plasma style"
+
+# Lock screen wallpaper + Catppuccin splash
+WALL="$HOME/Pictures/Wallpapers/dark-waves.jpg"
+run mkdir -p "$HOME/Pictures/Wallpapers"; [ -f "$WALL" ] || run cp "$REPO/assets/wallpapers/dark-waves.jpg" "$WALL"
+backup "$HOME/.config/kscreenlockerrc"
+for k in Image PreviewImage; do run kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key "$k" "file://$WALL"; done
+putdir "$REPO/files/splash/Catppuccin-Mocha-Mauve-splash" "$HOME/.local/share/plasma/look-and-feel/Catppuccin-Mocha-Mauve-splash"
+backup "$HOME/.config/ksplashrc"
+run kwriteconfig6 --file ksplashrc --group KSplash --key Theme Catppuccin-Mocha-Mauve-splash
+log "Login screen needs root: sudo bash $REPO/files/sddm/apply-sddm-mocha.sh"

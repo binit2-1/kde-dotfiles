@@ -2,8 +2,8 @@ theme = catppuccin-mocha
 font-family = Iosevka
 shell-integration = zsh
 
-# Use the system (KDE) title bar: same dots as every other window, nothing else
-window-decoration = server
+# No title bar on the terminal (move/resize with Meta+drag)
+window-decoration = none
 gtk-titlebar = false
 window-theme = ghostty
 

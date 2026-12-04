@@ -15,8 +15,10 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **Launcher** | rofi in Catppuccin Mocha opens with **Alt+Space** and replaces KRunner. Press it again to close. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
 | **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). |
-| **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font. |
-| **Window buttons** | Yellow, green and red dots on the right. |
+| **Terminal** | Ghostty with Catppuccin Mocha and the Iosevka font, no title bar (move or resize with Meta+drag). |
+| **Window buttons** | Yellow, green and red dots on the right (other apps). |
+| **Corners** | Square popups, tooltips and launcher, with a thin mauve border. |
+| **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |
 
@@ -47,6 +49,20 @@ The `colors` module needs `git` and internet once, to build the mauve folder ico
 It is safe to run twice. Before it replaces any file, it copies the old one to `~/.kde-dotfiles-backup/<date-time>/`.
 
 Needs: Fedora with `sudo` (for `dnf`), Plasma 6, Ghostty. If you use another distro, install `papirus-icon-theme chafa ImageMagick fastfetch python3-pillow rofi` yourself and run `./install.sh --skip packages`.
+
+## Login screen
+
+The login screen lives in a system folder, so it needs `sudo`:
+
+```bash
+sudo bash files/sddm/apply-sddm-mocha.sh
+```
+
+It only works with the SDDM theme `silent`. The script backs up the theme's settings first.
+
+## Firefox
+
+Install the [Catppuccin Mocha Mauve theme](https://addons.mozilla.org/firefox/addon/catppuccin-mocha-mauve-git/) from Firefox Add-ons.
 
 ## Uninstall
 
@@ -85,4 +101,5 @@ docs/screenshots/          pictures used in this README
 
 - **Icons look wrong:** run `./install.sh --only icons`, then log out and in.
 - **fastfetch shows no picture:** make sure `~/.local/bin` is in your `PATH` and `~/Downloads/Assets/kde/` has images.
+- **Popups look wrong:** `plasma-apply-desktoptheme default` goes back to Breeze.
 - **Panels did not change:** run `./install.sh --only panels` and log out and in.

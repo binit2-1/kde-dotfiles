@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Build the 'catppuccin-square' Plasma style: square popups, tooltips and widget
+backgrounds with a 1px mauve border. Everything else falls back to Breeze ('default').
+Fill colours come from the active colour scheme (Catppuccin Mocha)."""
+import gzip, json, os, sys
+
+OUT = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/.local/share/plasma/desktoptheme/catppuccin-square")
+BORDER = os.environ.get("PLASMA_SQUARE_BORDER", "#cba6f7")
+B, C, PAD = 1, 10, 8          # border width, centre tile size, inner padding (px)
+
+def frame_svg():
+    W = B + C + B
+    parts = {
+        "topleft": (0, 0, B, B), "top": (B, 0, C, B), "topright": (B + C, 0, B, B),
+        "left": (0, B, B, C), "center": (B, B, C, C), "right": (B + C, B, B, C),
+        "bottomleft": (0, B + C, B, B), "bottom": (B, B + C, C, B), "bottomright": (B + C, B + C, B, B),
+    }
+    r = []
+    for name, (x, y, w, h) in parts.items():
+        if name == "center":
+            r.append(f'<rect id="{name}" class="ColorScheme-Background" style="fill:currentColor" x="{x}" y="{y}" width="{w}" height="{h}"/>')
+        else:
+            r.append(f'<rect id="{name}" style="fill:{BORDER}" x="{x}" y="{y}" width="{w}" height="{h}"/>')
+        r.append(f'<rect id="mask-{name}" style="fill:#000000" x="{x + 40}" y="{y}" width="{w}" height="{h}"/>')
+    ox = 80   # hint rects live off to the side; their size is the padding
+    r += [f'<rect id="hint-top-margin" style="fill:none" x="{ox}" y="0" width="1" height="{PAD}"/>',
+          f'<rect id="hint-bottom-margin" style="fill:none" x="{ox + 2}" y="0" width="1" height="{PAD}"/>',
+          f'<rect id="hint-left-margin" style="fill:none" x="{ox + 4}" y="0" width="{PAD}" height="1"/>',
+          f'<rect id="hint-right-margin" style="fill:none" x="{ox + 4}" y="2" width="{PAD}" height="1"/>']
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{ox + 20}" height="{W}" viewBox="0 0 {ox + 20} {W}">'
+            '<defs><style id="current-color-scheme" type="text/css">'
+            '.ColorScheme-Background { color:#1e1e2e; } .ColorScheme-Text { color:#cdd6f4; }'
+            '</style></defs>' + "".join(r) + '</svg>\n')
+
+FILES = ["dialogs/background.svgz", "solid/dialogs/background.svgz", "translucent/dialogs/background.svgz",
+         "opaque/dialogs/background.svgz", "widgets/tooltip.svgz", "solid/widgets/tooltip.svgz",
+         "translucent/widgets/tooltip.svgz", "opaque/widgets/tooltip.svgz", "widgets/background.svgz"]
+svg = frame_svg().encode()
+for f in FILES:
+    p = os.path.join(OUT, f); os.makedirs(os.path.dirname(p), exist_ok=True)
+    with gzip.open(p, "wb") as g: g.write(svg)
+json.dump({"KPlugin": {"Id": "catppuccin-square", "Name": "Catppuccin Square",
+                       "Description": "Square popups with a mauve border; falls back to Breeze",
+                       "License": "LGPL", "Version": "1.0", "EnabledByDefault": True},
+           "X-Plasma-API": "5.0"}, open(os.path.join(OUT, "metadata.json"), "w"), indent=2)
+with open(os.path.join(OUT, "plasmarc"), "w") as f:
+    f.write("[Settings]\nFallbackTheme=default\n\n[AdaptiveTransparency]\nenabled=false\n")
+print("Built", OUT)
