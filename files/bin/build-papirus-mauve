@@ -1,19 +1,52 @@
 #!/usr/bin/env bash
 # Builds ~/.local/share/icons/Papirus-Mocha-Mauve: Papirus-Dark with Catppuccin Mocha Mauve folders.
-# User-local, no sudo. Needs git + network (clones catppuccin/papirus-folders, ~90 MB, deleted afterwards).
+# Mirrors Papirus's own folder name map (folder-*.svg -> folder-blue-*.svg) at every size, incl. @2x,
+# so no folder falls back to blue. User-local, no sudo. Needs git + network (clone is deleted afterwards).
 set -euo pipefail
 OUT="$HOME/.local/share/icons/Papirus-Mocha-Mauve"; FLAVOUR="${1:-cat-mocha-mauve}"
+PAP=/usr/share/icons/Papirus
+[ -d "$PAP" ] || { echo "Papirus icon theme not installed"; exit 1; }
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git clone -q --depth 1 https://github.com/catppuccin/papirus-folders "$tmp/src"
-rm -rf "$OUT"; sizes=()
-for d in "$tmp"/src/src/*x*; do
-  s="$(basename "$d")"; sizes+=("$s"); mkdir -p "$OUT/$s/places"
-  for f in "$d"/places/folder-"$FLAVOUR"*.svg; do
-    n="$(basename "$f")"; cp "$f" "$OUT/$s/places/folder${n#folder-$FLAVOUR}"
-  done
-done
-dirs=$(printf '%s/places,' "${sizes[@]}"); dirs="${dirs%,}"
-{ printf '[Icon Theme]\nName=Papirus Mocha Mauve\nComment=Papirus-Dark with Catppuccin Mocha Mauve folders\nInherits=Papirus-Dark\nDirectories=%s\n' "$dirs"
-  for s in "${sizes[@]}"; do n="${s%%x*}"; printf '\n[%s/places]\nSize=%s\nContext=Places\nType=Fixed\n' "$s" "$n"; done; } > "$OUT/index.theme"
+SRC="$tmp/src/src"
+python3 - "$PAP" "$SRC" "$OUT" "$FLAVOUR" <<'PY'
+import os, re, shutil, sys
+pap, src, out, flav = sys.argv[1:]
+srcsizes = sorted(int(d.split("x")[0]) for d in os.listdir(src) if re.fullmatch(r"\d+x\d+", d))
+def nearest(n): return min(srcsizes, key=lambda s: (abs(s - n), -s))
+def resolve(d, name):
+    seen = 0
+    while os.path.islink(os.path.join(d, name)) and seen < 10:
+        name = os.readlink(os.path.join(d, name)); seen += 1
+    return os.path.basename(name)
+pat = re.compile(r"^(folder|user)-blue(-.+)?\.svg$")
+shutil.rmtree(out, ignore_errors=True)
+sizes = [d for d in os.listdir(pap) if re.fullmatch(r"\d+x\d+", d) and os.path.isdir(os.path.join(pap, d, "places"))]
+ref = os.path.join(pap, "48x48", "places")
+dirs, made = [], 0
+for s in sorted(sizes, key=lambda d: int(d.split("x")[0])):
+    n = int(s.split("x")[0])
+    if n < 16: continue
+    pdir = os.path.join(pap, s, "places")
+    names = os.listdir(pdir) if n != 16 else os.listdir(ref)   # 16px has no colour map; reuse 48's names
+    base = os.path.join(src, f"{nearest(n)}x{nearest(n)}", "places")
+    odir = os.path.join(out, s, "places"); os.makedirs(odir, exist_ok=True)
+    for name in names:
+        tgt = resolve(ref if n == 16 else pdir, name)
+        m = pat.match(tgt)
+        if not m: continue
+        kind, suffix = m.group(1), m.group(2) or ""
+        cand = [f"{kind}-{flav}{suffix}.svg", f"folder-{flav}{suffix}.svg", f"folder-{flav}.svg"]
+        f = next((os.path.join(base, c) for c in cand if os.path.exists(os.path.join(base, c))), None)
+        if f: shutil.copyfile(f, os.path.join(odir, name)); made += 1
+    dirs.append((s, n))
+lines = ["[Icon Theme]", "Name=Papirus Mocha Mauve", "Comment=Papirus-Dark with Catppuccin Mocha Mauve folders",
+         "Inherits=Papirus-Dark", "Directories=" + ",".join([f"{s}/places" for s, _ in dirs] + [f"{s}@2x/places" for s, _ in dirs]), ""]
+for s, n in dirs:
+    lines += [f"[{s}/places]", f"Size={n}", "Context=Places", "Type=Fixed", ""]
+    lines += [f"[{s}@2x/places]", f"Size={n}", "Scale=2", "Context=Places", "Type=Fixed", ""]
+    os.symlink(s, os.path.join(out, f"{s}@2x"))
+open(os.path.join(out, "index.theme"), "w").write("\n".join(lines))
+print(f"Built {out}: {made} icons in {len(dirs)} sizes (+@2x)")
+PY
 gtk-update-icon-cache -q -f "$OUT" 2>/dev/null || true
-echo "Built $OUT"
