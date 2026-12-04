@@ -8,9 +8,8 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 
 | Part | What it does |
 |---|---|
-| **Dock** | Punchi Dock with macOS-style icons. Click an app again to jump to its next window. Hover to see all windows side by side. |
-| **Top bar** | Launcher pill (left), clock in a black pill (middle), system tray (right). |
-| **Tray** | Wi-Fi, Bluetooth, volume, clipboard and battery each open their own small drawer. |
+| **Panel** | One slim bottom panel, always visible: launcher, app icons, system tray, clock. The old top bar is gone. |
+| **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
 | **Colours** | Catppuccin Mocha with a Mauve accent for apps, panels, title bar, cursor, GTK apps and terminal. |
 | **Icons** | Papirus-Dark with mauve folders (Dolphin is fully coloured). The dock uses YAMIS icons. |
@@ -19,7 +18,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |
 
-![top bar](docs/screenshots/top-bar.png)
+![bottom panel](docs/screenshots/bottom-panel.png)
 ![fastfetch](docs/screenshots/fastfetch.png)
 
 ## Install
@@ -39,7 +38,7 @@ Useful options:
 ./install.sh --no-restart         # do not restart the panels
 ```
 
-Modules (in `modules/`): `packages`, `icons`, `colors`, `plasmoids`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`.
+Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`.
 
 The `colors` module needs `git` and internet once, to build the mauve folder icons. Without it, you keep plain Papirus-Dark. The new cursor shows up after you log out and in.
 
@@ -68,19 +67,16 @@ This puts your newest backup back and removes the scripts and timer.
 install.sh  uninstall.sh   the two commands you run
 modules/                   one small script per feature
 lib/common.sh              backup and copy helpers
-files/                     the configs, scripts, plasmoids, icon themes
-patches/                   the two changes I made to Punchi Dock (already applied in files/)
+files/                     the configs, scripts, icon themes, colour scheme, cursor
 assets/kde/                the fastfetch pictures
 docs/screenshots/          pictures used in this README
 ```
 
 ## Good to know
 
-- The panel layout was made on a 2880x1620 screen at 1.4 scale. On another screen the panels may need small tweaks.
+- The panel was made on a 2880x1620 screen at 1.4 scale. On another screen it may need small tweaks.
 - The panels are only written while plasmashell is stopped, so the installer restarts it. If something looks odd, log out and back in.
-- The wide grey strip behind the top-bar pills is still neutral grey, not Mocha. I could not recolour it yet.
-- Not included: liquid-glass blur for the top bar, a Punchi Menu theme, and my 1.9 GB wallpaper folder.
-- Panel Colorizer and Punchi Dock belong to their authors. See the `LICENSE` files in `files/plasmoids/`.
+- Not included: liquid-glass blur, and my 1.9 GB wallpaper folder.
 
 ## Troubleshooting
 
