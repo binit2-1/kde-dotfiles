@@ -13,3 +13,12 @@ run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAllKey Alt
 run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll1 Move
 run kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll3 Resize
 run qdbus-qt6 org.kde.KWin /KWin reconfigure
+# btop: Catppuccin Mocha theme
+put "$REPO/files/config/btop/themes/catppuccin_mocha.theme" "$HOME/.config/btop/themes/catppuccin_mocha.theme"
+if [ -f "$HOME/.config/btop/btop.conf" ]; then
+  backup "$HOME/.config/btop/btop.conf"
+  run sed -i "s|^color_theme = .*|color_theme = \"$HOME/.config/btop/themes/catppuccin_mocha.theme\"|" "$HOME/.config/btop/btop.conf"
+else
+  run mkdir -p "$HOME/.config/btop"
+  [ "$DRY" = 1 ] || echo "color_theme = \"$HOME/.config/btop/themes/catppuccin_mocha.theme\"" > "$HOME/.config/btop/btop.conf"
+fi
