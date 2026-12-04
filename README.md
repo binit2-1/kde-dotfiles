@@ -41,8 +41,8 @@
 | Clean desktop and Geist Pixel clock | rofi launcher (<kbd>Alt</kbd>+<kbd>Space</kbd>) |
 | ![square notification](docs/screenshots/notification.png) | ![splash screen](docs/screenshots/splash.png) |
 | Square popups with a mauve border | Catppuccin splash screen |
-| ![fastfetch](docs/screenshots/fastfetch.png) | ![bottom panel](docs/screenshots/bottom-panel.png) |
-| fastfetch with picture logo | Bottom panel |
+| ![mauve folder icons](docs/screenshots/folders.png) | ![bottom panel](docs/screenshots/bottom-panel.png) |
+| Papirus with Catppuccin mauve folders | Bottom panel |
 
 ## Install
 
