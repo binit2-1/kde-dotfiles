@@ -32,6 +32,10 @@ for s in sorted(sizes, key=lambda d: int(d.split("x")[0])):
     base = os.path.join(src, f"{nearest(n)}x{nearest(n)}", "places")
     odir = os.path.join(out, s, "places"); os.makedirs(odir, exist_ok=True)
     for name in names:
+        stem = name[:-4]
+        # One-word names (network, desktop, repository...) are fallback targets for status icons
+        # like network-wireless-*; overriding them turns tray icons into folders. Keep only "folder".
+        if "-" not in stem and stem != "folder": continue
         tgt = resolve(ref if n == 16 else pdir, name)
         m = pat.match(tgt)
         if not m: continue
