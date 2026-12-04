@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Pick a random image from the assets folder and print the path of its cached
+coloured terminal art. Images are smart-cropped (never stretched) to the logo box.
+
+  FF_ART_STYLE=ascii   (default) dense coloured letters, tone-fitted per image
+  FF_ART_STYLE=blocks            coloured block characters (most photographic)
+  FF_ART_ROWS=18                 logo height in rows (width follows from the cell ratio)
+  FF_ART_CELL=2.5                cell height/width ratio of your terminal font
+  FF_ART_DIR=...                 folder to pick images from
+  fastfetch-art --all            pre-build the cache for every image
+
+Images dropped into the folder join the shuffle automatically."""
+import math, os, random, subprocess, sys, tempfile, hashlib
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+
+SRC = os.path.expanduser(os.environ.get("FF_ART_DIR", "~/Downloads/Assets/kde"))
+CACHE = os.path.expanduser("~/.cache/fastfetch-ascii")
+CELL = float(os.environ.get("FF_ART_CELL", "2.5"))   # terminal cell height / width (measured: 25px / 9.8px)
+ROWS = int(os.environ.get("FF_ART_ROWS", "18"))      # keep within the fastfetch info block (~19 rows)
+COLS = round(ROWS * CELL)                            # square image, no stretching
+STYLE = os.environ.get("FF_ART_STYLE", "ascii")
+EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp")
+VERSION = "v6"
+DENSE = "i1tfLCG08@"
+
+def smart_crop(im, aspect):
+    """Crop (no resize) to `aspect`, sliding the window to the busiest region."""
+    w, h = im.size
+    if abs(w / h - aspect) < 1e-3:
+        return im
+    sc = 400 / max(w, h)
+    small = im.convert("L").resize((max(1, int(w * sc)), max(1, int(h * sc))))
+    ex = ImageOps.autocontrast(small.filter(ImageFilter.FIND_EDGES), cutoff=1).load()
+    sw, sh = small.size
+    if w / h < aspect:                       # too tall: crop vertically, faces sit high
+        cw, ch, axis = w, int(round(w / aspect)), 1
+        cs = int(round(sw / aspect)); n = sh - cs; pref = 0.3
+    else:                                    # too wide: crop horizontally
+        cw, ch, axis = int(round(h * aspect)), h, 0
+        cs = int(round(sh * aspect)); n = sw - cs; pref = 0.5
+    if n <= 0:
+        return im
+    best, bi = -1, 0
+    for o in range(0, n + 1, 2):
+        if axis == 1:
+            s = sum(ex[x, y] for y in range(o, o + cs, 2) for x in range(0, sw, 2))
+        else:
+            s = sum(ex[x, y] for x in range(o, o + cs, 2) for y in range(0, sh, 2))
+        s *= 1 - abs(o / n - pref) * 0.3
+        if s > best:
+            best, bi = s, o
+    off = int(bi / n * ((h - ch) if axis == 1 else (w - cw)))
+    return im.crop((0, off, cw, off + ch)) if axis == 1 else im.crop((off, 0, off + cw, ch))
+
+def load_cropped(path):
+    im = Image.open(path)
+    try: im.seek(0)
+    except Exception: pass
+    return smart_crop(im.convert("RGB"), COLS / (ROWS * CELL))
+
+def ascii_art(im):
+    big = im.resize((COLS * 3, ROWS * 3), Image.LANCZOS)
+    with tempfile.TemporaryDirectory() as t:
+        a, b = os.path.join(t, "a.png"), os.path.join(t, "b.png")
+        big.convert("L").save(a)
+        subprocess.run(["magick", a, "-kuwahara", "1.5", "-clahe", "6x6%+64+3", "-auto-level",
+                        "-sharpen", "0x1.0", b], check=True, stderr=subprocess.DEVNULL)
+        lum = Image.open(b).convert("L").copy()
+    lum = lum.filter(ImageFilter.UnsharpMask(1.5, 120, 2)).resize((COLS, ROWS), Image.BOX)
+    col = ImageEnhance.Color(ImageEnhance.Contrast(big).enhance(1.15)).enhance(1.5).resize((COLS, ROWS), Image.BOX)
+    lp, cp = lum.load(), col.load()
+    vals = sorted(lp[x, y] for x in range(COLS) for y in range(ROWS))
+    med = max(0.03, min(0.97, vals[len(vals) // 2] / 255))
+    gamma = max(0.45, min(2.2, math.log(0.42) / math.log(med)))   # median -> mid ramp
+    out = []
+    for y in range(ROWS):
+        s = []
+        for x in range(COLS):
+            l = max(0.0, (lp[x, y] / 255 - 0.04) / 0.96) ** gamma
+            r, g, b = cp[x, y]
+            if max(r, g, b) < 22 and l < 0.06:
+                s.append(" "); continue
+            ch = DENSE[min(len(DENSE) - 1, int(l * (len(DENSE) - 1) + 0.5))]
+            k = max(1.0, 150 / max(r, g, b, 1))
+            r, g, b = (min(255, int(v * k)) for v in (r, g, b))
+            s.append(f"\x1b[38;2;{r};{g};{b}m{ch}")
+        out.append("".join(s) + "\x1b[0m")
+    return "\n".join(out) + "\n"
+
+def block_art(im):
+    im = ImageEnhance.Color(im.filter(ImageFilter.UnsharpMask(1.2, 80, 2))).enhance(1.2)
+    with tempfile.TemporaryDirectory() as t:
+        c = os.path.join(t, "c.png"); im.save(c)
+        return subprocess.run(["chafa", "-f", "symbols", "--size", f"{COLS}x{ROWS}", "--font-ratio", "2/5" if abs(CELL-2.5)<1e-6 else f"{round(100/CELL)}/250",
+                               "-w", "9", "--color-space", "din99d", "--polite", "on", "--dither", "none",
+                               "--colors", "full", "--symbols", "block+space", c],
+                              check=True, capture_output=True, text=True).stdout
+
+def build(path, out):
+    im = load_cropped(path)
+    text = block_art(im) if STYLE == "blocks" else ascii_art(im)
+    with open(out, "w") as f:
+        f.write(text if text.endswith("\n") else text + "\n")
+
+def png(name):
+    """Cached square crop (no stretching) for graphics-protocol terminals."""
+    path = os.path.join(SRC, name); st = os.stat(path)
+    stem = os.path.splitext(name)[0]
+    key = hashlib.md5(f"{name}{st.st_size}{int(st.st_mtime)}png1".encode()).hexdigest()[:12]
+    out = os.path.join(CACHE, f"{stem}.{key}.png")
+    if not os.path.exists(out):
+        os.makedirs(CACHE, exist_ok=True)
+        for old in os.listdir(CACHE):
+            if old.startswith(stem + ".") and old.endswith(".png") and old.count(".") == 2:
+                os.remove(os.path.join(CACHE, old))
+        im = load_cropped(path)
+        im.resize((720, round(720 * im.height / im.width)), Image.LANCZOS).save(out)
+    return out
+
+def ensure(name):
+    path = os.path.join(SRC, name); st = os.stat(path)
+    stem = os.path.splitext(name)[0]
+    key = hashlib.md5(f"{name}{st.st_size}{int(st.st_mtime)}{COLS}x{ROWS}{STYLE}{VERSION}".encode()).hexdigest()[:12]
+    out = os.path.join(CACHE, f"{stem}.{key}.ansi")
+    if not os.path.exists(out):
+        os.makedirs(CACHE, exist_ok=True)
+        for old in os.listdir(CACHE):          # drop older builds of this image
+            if old.startswith(stem + ".") and old.endswith(".ansi") and old.count(".") == 2:
+                os.remove(os.path.join(CACHE, old))
+        build(path, out)
+    return out
+
+imgs = sorted(f for f in os.listdir(SRC) if f.lower().endswith(EXT)) if os.path.isdir(SRC) else []
+if not imgs:
+    sys.exit(1)
+if "--png" in sys.argv:
+    print(png(random.choice(imgs)))
+elif "--all" in sys.argv:
+    for n in imgs: print(ensure(n))
+else:
+    print(ensure(random.choice(imgs)))

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Wrapper: random logo from ~/Downloads/Assets/kde, then the real fastfetch.
+# Ghostty/kitty -> real image (kitty graphics); anything else -> coloured ASCII.
+real=/usr/bin/fastfetch
+[ -t 1 ] || exec "$real" "$@"
+cols=${FF_ART_COLS_OVERRIDE:-45}; rows=${FF_ART_ROWS:-18}
+if [ -z "$FF_ART_STYLE" ] && { [ "$TERM_PROGRAM" = ghostty ] || [[ "$TERM" == *ghostty* || "$TERM" == *kitty* ]]; }; then
+  img=$(~/.local/bin/fastfetch-art --png 2>/dev/null)
+  [ -f "$img" ] && exec "$real" --logo-type kitty-direct --logo "$img" \
+      --logo-width $((rows*10/4)) --logo-height "$rows" --logo-padding-right 2 "$@"
+fi
+art=$(~/.local/bin/fastfetch-art 2>/dev/null)
+if [ -n "$art" ] && [ -f "$art" ]; then
+  h=$(wc -l < "$art")
+  w=$(sed 's/\x1b\[[0-9;]*m//g' "$art" | awk '{ if (length($0)>m) m=length($0) } END { print m }')
+  exec "$real" --logo-type file-raw --logo "$art" --logo-width "$w" --logo-height "$h" "$@"
+fi
+exec "$real" "$@"

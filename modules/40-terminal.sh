@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/../lib/common.sh"
+put "$REPO/files/config/ghostty/config" "$HOME/.config/ghostty/config"
+[ -d "$REPO/files/config/ghostty/themes" ] && putdir "$REPO/files/config/ghostty/themes" "$HOME/.config/ghostty/themes"
+# Window title bar: yellow/green/red dots on the right
+putdir "$REPO/files/aurorae/CatppuccinMocha" "$HOME/.local/share/aurorae/themes/CatppuccinMocha"
+run kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+run kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__CatppuccinMocha
+have qdbus6 && run qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true

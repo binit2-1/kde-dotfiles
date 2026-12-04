@@ -1,0 +1,5 @@
+[Unit]
+Description=Sort loose files in ~/Downloads
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sort-downloads

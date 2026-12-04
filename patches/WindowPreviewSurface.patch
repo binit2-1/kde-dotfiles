@@ -1,0 +1,82 @@
+--- org.kde.plasma.punchi-dock-remastered/contents/ui/components/WindowPreviewSurface.qml.bak-2026-12-04	2026-12-04 23:28:33.916282103 +0530
++++ org.kde.plasma.punchi-dock-remastered/contents/ui/components/WindowPreviewSurface.qml	2026-12-04 23:28:33.928186879 +0530
+@@ -145,27 +145,24 @@
+     readonly property int cardOuterPadding: 2
+     readonly property int cardHeight: previewFrameHeight + (cardOuterPadding * 2)
+     readonly property int listSpacing: Kirigami.Units.smallSpacing
+-    readonly property int listContentHeight: windows.length > 0
+-        ? windows.length * cardHeight + (windows.length - 1) * listSpacing
++    // Horizontal layout: previews sit side by side (Windows-style).
++    readonly property int cardWidth: previewFrameWidth + (cardOuterPadding * 2)
++    readonly property int listContentWidth: windows.length > 0
++        ? windows.length * cardWidth + (windows.length - 1) * listSpacing
+         : 0
+-    readonly property int visibleRowLimit: Math.max(1, Math.min(8, maxVisibleRows))
+-    readonly property int configuredRowsHeight: visibleRowLimit * cardHeight
+-        + (visibleRowLimit - 1) * listSpacing
+-    readonly property int availableListHeight: Math.max(cardHeight,
+-        maximumAvailableHeight - verticalPadding * 2 - mediaOverlayHeight
+-            - (mediaOverlayVisible ? mediaOverlayGap : 0))
+-    readonly property int listViewportHeight: Math.min(listContentHeight,
+-        configuredRowsHeight, availableListHeight)
+-    readonly property bool scrollRequired: listContentHeight > listViewportHeight
++    readonly property int availableListWidth: Math.max(cardWidth,
++        maximumAvailableWidth - horizontalPadding * 2)
++    readonly property int listViewportWidth: Math.min(listContentWidth,
++        availableListWidth)
++    readonly property bool scrollRequired: listContentWidth > listViewportWidth
+     readonly property int scrollBarGutter: scrollRequired
+-        ? Math.ceil(windowScrollBar.implicitWidth) + Kirigami.Units.smallSpacing
++        ? Math.ceil(windowScrollBar.implicitHeight) + Kirigami.Units.smallSpacing
+         : 0
+ 
+-    implicitWidth: Math.max(196, previewFrameWidth + horizontalPadding * 2
+-        + cardOuterPadding * 2 + scrollBarGutter,
++    implicitWidth: Math.max(196, listViewportWidth + horizontalPadding * 2,
+         mediaOverlayVisible ? bottomMediaCard.implicitWidth
+             + horizontalPadding * 2 : 0)
+-    implicitHeight: verticalPadding * 2 + listViewportHeight
++    implicitHeight: verticalPadding * 2 + cardHeight + scrollBarGutter
+         + (mediaOverlayVisible ? mediaOverlayGap + mediaOverlayHeight : 0)
+     width: implicitWidth
+     height: implicitHeight
+@@ -209,14 +206,14 @@
+         anchors.bottomMargin: root.verticalPadding + (root.mediaOverlayVisible
+             ? root.mediaOverlayGap + root.mediaOverlayHeight : 0)
+         clip: true
+-        rightPadding: root.scrollBarGutter
+-        Controls.ScrollBar.horizontal.policy: Controls.ScrollBar.AlwaysOff
+-        Controls.ScrollBar.vertical: Controls.ScrollBar {
++        bottomPadding: root.scrollBarGutter
++        Controls.ScrollBar.vertical.policy: Controls.ScrollBar.AlwaysOff
++        Controls.ScrollBar.horizontal: Controls.ScrollBar {
+             id: windowScrollBar
+             parent: windowsScrollView
+-            x: windowsScrollView.width - width
+-            y: windowsScrollView.topPadding
+-            height: windowsScrollView.availableHeight
++            x: windowsScrollView.leftPadding
++            y: windowsScrollView.height - height
++            width: windowsScrollView.availableWidth
+             policy: root.scrollRequired
+                 ? Controls.ScrollBar.AsNeeded
+                 : Controls.ScrollBar.AlwaysOff
+@@ -224,7 +221,9 @@
+ 
+         ListView {
+             id: windowList
++            orientation: ListView.Horizontal
+             width: windowsScrollView.availableWidth
++            height: root.cardHeight
+             model: root.windows
+             spacing: root.listSpacing
+             boundsBehavior: Flickable.StopAtBounds
+@@ -233,7 +232,7 @@
+                 id: previewCard
+                 required property var modelData
+ 
+-                width: windowList.width
++                width: root.cardWidth
+                 windowData: modelData
+                 liveThumbnailEnabled: root.showLiveThumbnails
+                 streamActive: root.visible

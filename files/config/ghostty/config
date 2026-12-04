@@ -1,0 +1,16 @@
+theme = catppuccin-mocha
+font-family = Iosevka
+shell-integration = zsh
+
+# Use the system (KDE) title bar: same dots as every other window, nothing else
+window-decoration = server
+gtk-titlebar = false
+window-theme = ghostty
+
+# Mac-ish feel
+background-opacity = 1
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+# Hide the progress bar apps (e.g. Claude Code) draw at the top
+progress-style = false
