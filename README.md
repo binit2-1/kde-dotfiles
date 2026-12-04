@@ -8,7 +8,7 @@ Tested on: Fedora 44, KDE Plasma 6.8.3, Wayland, Ghostty, zsh.
 
 | Part | What it does |
 |---|---|
-| **Desktop clock** | Clock in the middle of the desktop: Geist Pixel Square, 24-hour, short date (`Sat, 5 Dec`). |
+| **Desktop clock** | Clock in the middle of the desktop: Geist Pixel Square, 24-hour, short date (`Sat 5 Dec`). |
 | **Panel** | One slim bottom panel, always visible: launcher, app icons, system tray, clock. The old top bar is gone. |
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right and no longer get cut off. |
