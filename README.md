@@ -9,7 +9,7 @@
 ![Wayland](https://img.shields.io/badge/Wayland-cba6f7?style=for-the-badge&logo=wayland&logoColor=1e1e2e&labelColor=1e1e2e)
 ![Catppuccin Mocha](https://img.shields.io/badge/Catppuccin-Mocha-cba6f7?style=for-the-badge&labelColor=1e1e2e)
 
-![desktop with fastfetch, btop and the repo tree](docs/screenshots/hero.png)
+![desktop with the Geist Pixel clock and fastfetch](docs/screenshots/hero.jpg)
 
 [Install](#install) · [Gallery](#gallery) · [What you get](#what-you-get) · [Troubleshooting](#troubleshooting)
 
@@ -40,10 +40,12 @@
 |:---:|:---:|
 | ![clean desktop with the clock](docs/screenshots/clean.jpg) | ![rofi launcher](docs/screenshots/rofi.jpg) |
 | Clean desktop and Geist Pixel clock | rofi launcher (<kbd>Alt</kbd>+<kbd>Space</kbd>) |
-| ![square notification](docs/screenshots/notification.png) | ![splash screen](docs/screenshots/splash.png) |
-| Square popups with a mauve border | Catppuccin splash screen |
-| ![mauve folder icons](docs/screenshots/folders.png) | ![bottom panel](docs/screenshots/bottom-panel.png) |
-| Papirus with Catppuccin mauve folders | Bottom panel |
+| ![rofi power menu](docs/screenshots/power.jpg) | ![square notification](docs/screenshots/notification.png) |
+| rofi power menu (<kbd>Meta</kbd>+<kbd>Esc</kbd>) | Square popups with a mauve border |
+| ![Obsidian with Catppuccin Mocha](docs/screenshots/obsidian.jpg) | ![Zed with Catppuccin Mocha](docs/screenshots/zed.jpg) |
+| Obsidian: Catppuccin Mocha, Iosevka | Zed: Catppuccin Mocha, Iosevka |
+| ![mauve folder icons](docs/screenshots/folders.png) | ![splash screen](docs/screenshots/splash.png) |
+| Papirus with Catppuccin mauve folders | Catppuccin splash screen |
 
 ## Install
 
