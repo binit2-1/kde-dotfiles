@@ -23,7 +23,7 @@
 | **Desktop** | KDE Plasma 6.8 on Wayland (KWin) |
 | **Panel** | One slim bottom panel, always visible |
 | **Launcher** | rofi on <kbd>Alt</kbd>+<kbd>Space</kbd> |
-| **Terminal** | Ghostty, no title bar, 1px mauve border |
+| **Terminal** | Ghostty, no title bar, 1px mauve border, frosted blur |
 | **Shell** | zsh |
 | **Fetch** | fastfetch with a random picture each run |
 | **Monitor** | btop (Catppuccin Mocha) |
@@ -122,6 +122,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Colours** | Catppuccin Mocha with a mauve accent for apps, panels, title bar, cursor, GTK apps, terminal and btop. |
 | **Icons** | Papirus-Dark with mauve folders at every size. |
 | **Terminal** | Ghostty with Iosevka, no title bar and a thin mauve border (`~/.config/ghostty/border.css`). |
+| **Blur** | Ghostty (75% opaque) and rofi have frosted blur behind them, with square corners ([Better Blur DX](https://github.com/xarblu/kwin-effects-better-blur-dx), installed from its Fedora COPR). After a Plasma update the blur can stop until the COPR catches up: run `sudo dnf upgrade`, then log out and in. |
 | **Moving windows** | <kbd>Alt</kbd>+left-drag moves a window, <kbd>Alt</kbd>+right-drag resizes it. |
 | **Window buttons** | Yellow, green and red dots on the right (apps other than the terminal). |
 | **Corners** | Square popups, tooltips and launcher. |

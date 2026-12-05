@@ -7,12 +7,12 @@
 }
 window {
   width: 38%; location: center; anchor: center;
-  background-color: @base; border: 2px; border-color: @mauve; border-radius: 0;
+  background-color: rgba(30, 30, 46, 0.80); border: 2px; border-color: @mauve; border-radius: 0;
   padding: 14px;
 }
 mainbox { spacing: 10px; children: [ inputbar, listview ]; }
 inputbar {
-  background-color: @surface0; border-radius: 0; padding: 10px 14px; spacing: 10px;
+  background-color: rgba(49, 50, 68, 0.70); border-radius: 0; padding: 10px 14px; spacing: 10px;
   children: [ prompt, entry ];
 }
 prompt { text-color: @mauve; }

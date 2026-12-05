@@ -22,3 +22,21 @@ else
   run mkdir -p "$HOME/.config/btop"
   [ "$DRY" = 1 ] || echo "color_theme = \"$HOME/.config/btop/themes/catppuccin_mocha.theme\"" > "$HOME/.config/btop/btop.conf"
 fi
+# Frosted blur behind Ghostty and rofi (Better Blur DX, installed by the packages module). Square corners.
+if rpm -q kwin-effects-better-blur-dx >/dev/null 2>&1; then
+  G=Effect-better-blur-dx
+  run kwriteconfig6 --file kwinrc --group "$G" --key WindowClasses "com.mitchellh.ghostty
+rofi"
+  run kwriteconfig6 --file kwinrc --group "$G" --key BlurMatching true
+  run kwriteconfig6 --file kwinrc --group "$G" --key BlurNonMatching false
+  run kwriteconfig6 --file kwinrc --group "$G" --key CornerRadius 0
+  run kwriteconfig6 --file kwinrc --group "$G" --key BlurStrength 7
+  run kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled false
+  run kwriteconfig6 --file kwinrc --group Plugins --key better_blur_dxEnabled true
+  if [ "$HOME" = "$(getent passwd "$(id -un)" | cut -d: -f6)" ]; then
+    run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect blur >/dev/null 2>&1 || true
+    run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect better_blur_dx >/dev/null 2>&1 || warn "blur effect did not load (KWin version mismatch? run: sudo dnf upgrade, then log out and in)"
+  fi
+else
+  warn "Better Blur DX not installed: Ghostty and rofi are see-through but not blurred"
+fi

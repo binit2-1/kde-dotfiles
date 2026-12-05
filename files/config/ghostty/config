@@ -10,7 +10,7 @@ gtk-custom-css = border.css
 window-theme = ghostty
 
 # Mac-ish feel
-background-opacity = 1
+background-opacity = 0.75
 cursor-style-blink = false
 mouse-hide-while-typing = true
 
