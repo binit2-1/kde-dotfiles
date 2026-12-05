@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../lib/common.sh"
-pk=(papirus-icon-theme chafa ImageMagick fastfetch python3-pillow ghostty rofi btop eza bat git-delta lazygit)
+pk=(papirus-icon-theme chafa ImageMagick fastfetch python3-pillow ghostty rofi btop eza bat git-delta lazygit cava)
 missing=(); for p in "${pk[@]}"; do rpm -q "$p" >/dev/null 2>&1 || missing+=("$p"); done
 if [ ${#missing[@]} -eq 0 ]; then log "Packages already installed"
 elif have dnf; then log "Installing: ${missing[*]} (sudo password may be asked)"; run sudo dnf install -y --refresh "${missing[@]}" || warn "dnf failed; install manually: ${missing[*]}"

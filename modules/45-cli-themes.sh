@@ -15,3 +15,6 @@ if have delta; then
   run git config --global delta.syntax-theme "Catppuccin Mocha"
   run git config --global merge.conflictStyle zdiff3
 else warn "delta not installed: git diffs stay plain"; fi
+# cava (audio visualiser) in Catppuccin, and pipes.sh (terminal screensaver, MIT, github.com/pipeseroni/pipes.sh)
+put "$REPO/files/config/cava/config" "$HOME/.config/cava/config"
+put "$REPO/files/bin/pipes.sh" "$HOME/.local/bin/pipes.sh" 755

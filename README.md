@@ -126,10 +126,11 @@ This puts your newest backup back and removes the scripts and timer.
 | **Blur** | Ghostty (75% opaque) and rofi have frosted blur behind them, with square corners ([Better Blur DX](https://github.com/xarblu/kwin-effects-better-blur-dx), installed from its Fedora COPR). After a Plasma update the blur can stop until the COPR catches up: run `sudo dnf upgrade`, then log out and in. |
 | **Moving windows** | <kbd>Alt</kbd>+left-drag moves a window, <kbd>Alt</kbd>+right-drag resizes it. |
 | **Window buttons** | Yellow, green and red dots on the right (apps other than the terminal). |
+| **Window effects** | Magic Lamp when minimising, wobbly windows when dragging. |
 | **Corners** | Square popups, tooltips and launcher. |
 | **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
 | **Wallpaper** | `dark-waves.jpg` (in `assets/wallpapers/`). Pick another with `WALLPAPER=<path> ./install.sh --only wallpaper`. |
-| **Terminal tools** | Catppuccin Mocha for the Starship prompt, `bat`, `delta` (git diffs, with line numbers), `lazygit` and `yazi`. |
+| **Terminal tools** | Catppuccin Mocha for the Starship prompt, `bat`, `delta` (git diffs, with line numbers), `lazygit` and `yazi`. Plus `cava` (audio visualiser, Catppuccin gradient) and `pipes.sh` (screensaver). |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |
 

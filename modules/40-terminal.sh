@@ -40,3 +40,11 @@ rofi"
 else
   warn "Better Blur DX not installed: Ghostty and rofi are see-through but not blurred"
 fi
+# Window effects: Magic Lamp when minimising (replaces Squash), wobbly windows when dragging
+run kwriteconfig6 --file kwinrc --group Plugins --key squashEnabled false
+run kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled true
+run kwriteconfig6 --file kwinrc --group Plugins --key wobblywindowsEnabled true
+if [ "$HOME" = "$(getent passwd "$(id -un)" | cut -d: -f6)" ]; then
+  run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect squash >/dev/null 2>&1 || true
+  for e in magiclamp wobblywindows; do run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect "$e" >/dev/null 2>&1 || true; done
+fi
