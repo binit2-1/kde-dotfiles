@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Install the Catppuccin theme (Mocha, mauve accent) and Iosevka font into every Obsidian vault.
+Usage: obsidian-catppuccin <repo>/files/obsidian   (close Obsidian first)"""
+import json, os, shutil, sys
+src = sys.argv[1]
+cfg = os.path.expanduser("~/.config/obsidian/obsidian.json")
+if not os.path.exists(cfg):
+    print("No Obsidian vaults found"); sys.exit(0)
+for v in json.load(open(cfg)).get("vaults", {}).values():
+    dot = os.path.join(v["path"], ".obsidian")
+    if not os.path.isdir(dot):
+        continue
+    shutil.copytree(os.path.join(src, "themes", "Catppuccin"), os.path.join(dot, "themes", "Catppuccin"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(src, "snippets"), os.path.join(dot, "snippets"), dirs_exist_ok=True)
+    p = os.path.join(dot, "appearance.json")
+    d = json.load(open(p)) if os.path.exists(p) else {}
+    if os.path.exists(p) and not os.path.exists(p + ".bak-catppuccin"):
+        shutil.copy2(p, p + ".bak-catppuccin")
+    d.update({"cssTheme": "Catppuccin", "theme": "obsidian", "accentColor": "#cba6f7",
+              "textFontFamily": "Iosevka", "interfaceFontFamily": "Iosevka", "monospaceFontFamily": "Iosevka"})
+    s = d.setdefault("enabledCssSnippets", [])
+    if "catppuccin-mocha-mauve" not in s:
+        s.append("catppuccin-mocha-mauve")
+    json.dump(d, open(p, "w"), indent=2)
+    print("Catppuccin set in", v["path"])

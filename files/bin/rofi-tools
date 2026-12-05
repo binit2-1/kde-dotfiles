@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# rofi extras, each on its own shortcut (see modules/80-rofi.sh):
+#   rofi-tools power   Meta+Escape  lock / sleep / log out / reboot / shut down
+#   rofi-tools emoji   Meta+.       search emoji, copies it          (needs rofimoji, wl-clipboard)
+#   rofi-tools clip    Meta+V       clipboard history from Klipper   (no extra packages)
+#   rofi-tools calc    Meta+C       calculator, Enter on the answer copies it (needs qalculate, wl-clipboard)
+# Pressing the same shortcut again closes rofi.
+pkill -x rofi && exit 0
+notify() { command -v notify-send >/dev/null && notify-send -a rofi -i "${2:-edit-copy}" "$1"; }
+copy() { if command -v wl-copy >/dev/null; then printf '%s' "$1" | wl-copy; else busctl --user call org.kde.klipper /klipper org.kde.klipper.klipper setClipboardContents s "$1"; fi; }
+need() { command -v "$1" >/dev/null || { notify "rofi-tools: install $2 first (sudo dnf install $2)" dialog-warning; exit 1; }; }
+
+power() {
+  local pick
+  pick=$(printf '%s\0icon\x1f%s\n' \
+      "Lock" system-lock-screen "Sleep" system-suspend "Log out" system-log-out \
+      "Reboot" system-reboot "Shut down" system-shutdown |
+    rofi -dmenu -i -p "power" -show-icons -no-custom -theme-str 'window { width: 22%; } listview { lines: 5; } entry { placeholder: "Lock, sleep, log out…"; }') || exit 0
+  case "$pick" in
+    Reboot|"Shut down")
+      [ "$(printf 'No\nYes\n' | rofi -dmenu -p "$pick?" -no-custom -theme-str 'window { width: 18%; } listview { lines: 2; } entry { placeholder: ""; }')" = Yes ] || exit 0 ;;
+  esac
+  case "$pick" in
+    Lock)        loginctl lock-session ;;
+    Sleep)       systemctl suspend ;;
+    "Log out")   qdbus-qt6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout ;;
+    Reboot)      qdbus-qt6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndReboot ;;
+    "Shut down") qdbus-qt6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndShutdown ;;
+  esac
+}
+
+emoji() {
+  need rofimoji rofimoji; need wl-copy wl-clipboard
+  exec rofimoji --action copy --selector rofi --clipboarder wl-copy --skin-tone neutral
+}
+
+clip() {
+  local tmp idx text
+  tmp=$(mktemp); trap 'rm -f "$tmp"' EXIT
+  busctl --user --json=short call org.kde.klipper /klipper org.kde.klipper.klipper getClipboardHistoryMenu \
+    | python3 -I -c '
+import json, sys
+items = json.load(sys.stdin)["data"][0]
+json.dump(items, open(sys.argv[1], "w"))
+for t in items:
+    one = " ".join(t.split())
+    print(one[:160] + ("…" if len(one) > 160 else ""))' "$tmp" > "$tmp.list" || { notify "Clipboard history is not available" dialog-warning; exit 1; }
+  [ -s "$tmp.list" ] || { notify "Clipboard history is empty"; rm -f "$tmp.list"; exit 0; }
+  idx=$(rofi -dmenu -i -p "clipboard" -format i -no-custom -theme-str 'entry { placeholder: "Search copied text…"; }' < "$tmp.list"); rm -f "$tmp.list"
+  [ -n "$idx" ] || exit 0
+  text=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))[int(sys.argv[2])], end="")' "$tmp" "$idx")
+  copy "$text"
+}
+
+calc() {
+  need qalc qalculate
+  local res="" in
+  while :; do
+    in=$(printf '%s' "$res" | rofi -dmenu -p "=" -mesg "${res:+= $res   (Enter on the answer copies it)}" \
+           -theme-str 'listview { lines: 1; } entry { placeholder: "Type a sum, e.g. 15% of 240"; }') || exit 0
+    [ -n "$in" ] || exit 0
+    if [ -n "$res" ] && [ "$in" = "$res" ]; then copy "$res"; notify "Copied $res" accessories-calculator; exit 0; fi
+    res=$(qalc -t -- "$in" 2>/dev/null | tail -n1)
+  done
+}
+
+case "${1:-}" in
+  power) power ;; emoji) emoji ;; clip) clip ;; calc) calc ;;
+  *) echo "usage: rofi-tools power|emoji|clip|calc"; exit 1 ;;
+esac

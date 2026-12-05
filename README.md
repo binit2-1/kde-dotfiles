@@ -120,6 +120,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Tray** | Only wifi, Bluetooth, volume, clipboard and battery. |
 | **Notifications** | Pop up at the top right, square with a mauve border. |
 | **Launcher** | rofi in Catppuccin Mocha opens with <kbd>Alt</kbd>+<kbd>Space</kbd> and replaces KRunner. Press it again to close. |
+| **rofi tools** | <kbd>Meta</kbd>+<kbd>Esc</kbd> power menu (lock, sleep, log out, reboot, shut down), <kbd>Meta</kbd>+<kbd>.</kbd> emoji picker, <kbd>Meta</kbd>+<kbd>V</kbd> clipboard history, <kbd>Meta</kbd>+<kbd>C</kbd> calculator (Enter on the answer copies it). |
 | **Colours** | Catppuccin Mocha with a mauve accent for apps, panels, title bar, cursor, GTK apps, terminal and btop. |
 | **Icons** | Papirus-Dark with mauve folders at every size. |
 | **Terminal** | Ghostty with Iosevka, no title bar and a thin mauve border (`~/.config/ghostty/border.css`). |
@@ -130,6 +131,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Corners** | Square popups, tooltips and launcher. |
 | **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
 | **Wallpaper** | `dark-waves.jpg` (in `assets/wallpapers/`). Pick another with `WALLPAPER=<path> ./install.sh --only wallpaper`. |
+| **Obsidian** | Catppuccin Mocha with a mauve accent and Iosevka in every vault (close Obsidian before installing). |
 | **Terminal tools** | Catppuccin Mocha for the Starship prompt, `bat`, `delta` (git diffs, with line numbers), `lazygit` and `yazi`. Plus `cava` (audio visualiser, Catppuccin gradient) and `pipes.sh` (screensaver). |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |

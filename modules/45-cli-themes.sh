@@ -18,3 +18,9 @@ else warn "delta not installed: git diffs stay plain"; fi
 # cava (audio visualiser) in Catppuccin, and pipes.sh (terminal screensaver, MIT, github.com/pipeseroni/pipes.sh)
 put "$REPO/files/config/cava/config" "$HOME/.config/cava/config"
 put "$REPO/files/bin/pipes.sh" "$HOME/.local/bin/pipes.sh" 755
+# Obsidian: Catppuccin theme (Mocha, mauve) and Iosevka in every vault. Skipped while Obsidian is open.
+if [ -f "$HOME/.config/obsidian/obsidian.json" ]; then
+  if pgrep -x obsidian >/dev/null; then warn "Obsidian is open: close it and run ./install.sh --only cli-themes to theme it"
+  elif [ "$DRY" = 1 ]; then log "would theme Obsidian vaults"
+  else python3 -I "$REPO/files/bin/obsidian-catppuccin" "$REPO/files/obsidian"; fi
+fi
