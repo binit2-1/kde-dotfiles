@@ -24,3 +24,16 @@ if [ -f "$HOME/.config/obsidian/obsidian.json" ]; then
   elif [ "$DRY" = 1 ]; then log "would theme Obsidian vaults"
   else python3 -I "$REPO/files/bin/obsidian-catppuccin" "$REPO/files/obsidian"; fi
 fi
+# Herdr (desktop app): Catppuccin Mocha theme with mauve accent, Iosevka for terminals and panels
+if [ -d "$HOME/.config/herdr-app" ]; then
+  put "$REPO/files/herdr/catppuccin-mocha.json" "$HOME/.config/herdr-app/themes/catppuccin-mocha.json"
+  if [ "$DRY" = 1 ]; then log "would set Herdr theme and font"
+  else python3 -I - "$HOME/.config/herdr-app/settings.json" <<"PY"
+import json, os, sys
+p = sys.argv[1]
+s = json.load(open(p)) if os.path.exists(p) else {}
+s.update({"theme": "catppuccin-mocha", "font": "Iosevka", "ui_font": "Iosevka"})
+json.dump(s, open(p, "w"), indent=2)
+PY
+  fi
+fi

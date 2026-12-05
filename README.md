@@ -134,6 +134,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
 | **Wallpaper** | `dark-waves.jpg` (in `assets/wallpapers/`). Pick another with `WALLPAPER=<path> ./install.sh --only wallpaper`. |
 | **Obsidian** | Catppuccin Mocha with a mauve accent and Iosevka in every vault (close Obsidian before installing). |
+| **Herdr** | Catppuccin Mocha theme with a mauve accent, Iosevka for terminals and panels. |
 | **Terminal tools** | Catppuccin Mocha for the Starship prompt, `bat`, `delta` (git diffs, with line numbers), `lazygit` and `yazi`. Plus `cava` (audio visualiser, Catppuccin gradient) and `pipes.sh` (screensaver). |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |
