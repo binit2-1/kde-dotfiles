@@ -125,7 +125,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Icons** | Papirus-Dark with mauve folders at every size. |
 | **Terminal** | Ghostty with Iosevka, no title bar and a thin mauve border (`~/.config/ghostty/border.css`). |
 | **Blur** | Ghostty (75% opaque) and rofi have frosted blur behind them, with square corners ([Better Blur DX](https://github.com/xarblu/kwin-effects-better-blur-dx), installed from its Fedora COPR). After a Plasma update the blur can stop until the COPR catches up: run `sudo dnf upgrade`, then log out and in. |
-| **Moving windows** | <kbd>Alt</kbd>+left-drag moves a window, <kbd>Alt</kbd>+right-drag resizes it. |
+| **Moving windows** | <kbd>Meta</kbd>+left-drag moves a window, <kbd>Meta</kbd>+right-drag resizes it (Alt stays free for apps like Figma). |
 | **Window buttons** | Yellow, green and red dots on the right (apps other than the terminal). |
 | **Window effects** | Magic Lamp when minimising, wobbly windows when dragging. |
 | **Corners** | Square popups, tooltips and launcher. |
@@ -173,7 +173,7 @@ docs/screenshots/          pictures used in this README
 - **fastfetch shows no picture:** make sure `~/.local/bin` is in your `PATH` and `~/Downloads/Assets/kde/` has images.
 - **Popups look wrong:** `plasma-apply-desktoptheme default` goes back to Breeze.
 - **Panels did not change:** run `./install.sh --only panels` and log out and in.
-- **Alt+drag clashes with an app** (Blender, GIMP, Krita): System Settings → Window Management → Window Behavior → Window Actions → Modifier key.
+- **Meta+drag clashes with something:** System Settings → Window Management → Window Behavior → Window Actions → Modifier key.
 
 ## Credits
 
