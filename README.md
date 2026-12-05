@@ -26,6 +26,7 @@
 | **Terminal** | Ghostty, no title bar, 1px mauve border, frosted blur |
 | **Shell** | zsh |
 | **Fetch** | fastfetch with a random picture each run |
+| **Prompt** | Starship (Catppuccin Mocha palette) |
 | **Monitor** | btop (Catppuccin Mocha) |
 | **Colours** | Catppuccin Mocha, mauve accent |
 | **Icons** | Papirus-Dark with mauve folders |
@@ -66,7 +67,7 @@ It is safe to run twice. Before it replaces any file, it copies the old one to `
 ./install.sh --no-restart         # do not restart the panels
 ```
 
-Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `fastfetch`, `downloads-sorter`, `wallpaper`, `rofi`.
+Modules (in `modules/`): `packages`, `icons`, `colors`, `panels`, `terminal`, `cli-themes`, `fastfetch`, `downloads-sorter`, `wallpaper`, `rofi`.
 
 </details>
 
@@ -128,6 +129,7 @@ This puts your newest backup back and removes the scripts and timer.
 | **Corners** | Square popups, tooltips and launcher. |
 | **Screens** | Catppuccin splash, lock screen with dark-waves, Mocha login screen. |
 | **Wallpaper** | `dark-waves.jpg` (in `assets/wallpapers/`). Pick another with `WALLPAPER=<path> ./install.sh --only wallpaper`. |
+| **Terminal tools** | Catppuccin Mocha for the Starship prompt, `bat`, `delta` (git diffs, with line numbers), `lazygit` and `yazi`. |
 | **fastfetch** | Shows a random picture from a folder every time you run it. |
 | **Downloads sorter** | Every 15 minutes, loose files in `~/Downloads` move into folders by type. |
 
