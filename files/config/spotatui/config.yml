@@ -1,0 +1,19 @@
+theme:
+  preset: Custom
+  active: 203, 166, 247
+  banner: 203, 166, 247
+  error_border: 243, 139, 168
+  error_text: 243, 139, 168
+  hint: 249, 226, 175
+  hovered: 180, 190, 254
+  inactive: 108, 112, 134
+  playbar_background: 30, 30, 46
+  playbar_progress: 203, 166, 247
+  playbar_progress_text: 205, 214, 244
+  playbar_text: 205, 214, 244
+  selected: 203, 166, 247
+  text: 205, 214, 244
+  header: 137, 180, 250
+  highlighted_lyrics: 166, 227, 161
+behavior:
+  enable_global_song_count: false
